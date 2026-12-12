@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>nodeZero — Autonomous Business Factory</title>
+  <meta name="description" content="Fábrica autónoma multi-agente que compila sitio web con cotizador WhatsApp, propuesta PDF, modelo financiero Excel, kit comercial y paquete .zip.">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-icon.jpeg">
+  <link rel="apple-touch-icon" href="/assets/logo-icon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Saltar al espacio de trabajo</a>
+
+  <!-- ====================================================================== -->
+  <!-- HEADER                                                                 -->
+  <!-- ====================================================================== -->
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="header-brand">
+        <a class="logo-link" href="/" aria-label="nodeZero inicio">
+          <img class="brand-logo" src="/assets/logo-main.jpg" alt="nodeZero — Autonomous Business Factory">
+        </a>
+        <div class="status-badge" id="liveBadge" title="Listo para operar embebido en Community Panel de Deska">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="status-badge-text">LIVE · DESKA READY</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Archetype segmented selector -->
+        <div class="archetype-control">
+          <span class="control-micro-label" id="archetypeLabel">Arquetipo visual</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="archetypeLabel" id="archetypeGroup">
+            <span class="segmented-pill" id="archetypePill" aria-hidden="true"></span>
+            <button type="button" class="seg-option" role="radio" aria-checked="false" data-archetype="editorial-marfil" tabindex="-1">
+              <span class="swatch swatch-marfil" aria-hidden="true"></span>
+              <span class="seg-text">Editorial Marfil</span>
+            </button>
+            <button type="button" class="seg-option is-active" role="radio" aria-checked="true" data-archetype="grafito-laton" tabindex="0">
+              <span class="swatch swatch-grafito" aria-hidden="true"></span>
+              <span class="seg-text">Grafito &amp; Latón</span>
+            </button>
+            <button type="button" class="seg-option" role="radio" aria-checked="false" data-archetype="industrial-bold" tabindex="-1">
+              <span class="swatch swatch-industrial" aria-hidden="true"></span>
+              <span class="seg-text">Industrial Bold</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-mcp" id="openMcpBtn" aria-haspopup="dialog" aria-controls="mcpDialog">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="15" height="5" rx="1.5"/>
+            <rect x="2.5" y="11.5" width="15" height="5" rx="1.5"/>
+            <circle cx="6" cy="6" r="0.8" fill="currentColor" stroke="none"/>
+            <circle cx="6" cy="14" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Conexión MCP</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN WORKSPACE                                                         -->
+  <!-- ====================================================================== -->
+  <main id="mainContent" class="workspace">
+    <!-- LEFT PANEL: 1. CONFIGURACIÓN DEL NEGOCIO -->
+    <section class="panel panel-config" aria-labelledby="headingConfig">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <p class="panel-kicker">Entrada de especificaciones</p>
+          <h1 class="panel-title" id="headingConfig">1. Configuración del negocio</h1>
+        </div>
+        <span class="mono-pill" id="engineBadge" title="Motor de inferencia activo">gemini-2.5-flash</span>
+      </div>
+
+      <p class="panel-intro">
+        Describe el negocio, su catálogo con precios numéricos y teléfono de WhatsApp, o carga uno de los escenarios calibrados en un clic.
+      </p>
+
+      <!-- 3 One-click Example Presets -->
+      <div class="presets-block">
+        <span class="field-overline">Ejemplos con precios reales</span>
+        <div class="presets-grid" role="group" aria-label="Plantillas de negocio de ejemplo">
+          <button type="button" class="preset-btn" data-preset="pasteleria">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11h12v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16v-5Z"/>
+              <path d="M3 11c0-1.6 1.3-3 3-3h8c1.7 0 3 1.4 3 3"/>
+              <path d="M10 8V5.5"/>
+              <path d="M10 3.2c.9.9.9 2 0 2.3-.9-.3-.9-1.4 0-2.3Z"/>
+            </svg>
+            <span class="preset-label">Pastelería Artesanal</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="taller">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.7 4.3a4 4 0 0 0-5.1 5.1L3.4 13.6a1.7 1.7 0 1 0 2.4 2.4l4.2-4.2a4 4 0 0 0 5.1-5.1l-2.1 2.1-2.4-2.4 2.1-2.1Z"/>
+            </svg>
+            <span class="preset-label">Taller Mecánico Pro</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="consultoria">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5.5" width="14" height="11" rx="1.8"/>
+              <path d="M7.5 5.5V4.2A1.2 1.2 0 0 1 8.7 3h2.6a1.2 1.2 0 0 1 1.2 1.2v1.3"/>
+              <path d="M3 10.5h14"/>
+            </svg>
+            <span class="preset-label">Consultoría B2B</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brief Form -->
+      <form id="forgeForm" class="forge-form" novalidate>
+        <div class="textarea-header">
+          <label class="field-label" for="businessBrief">Brief comercial y lista de precios</label>
+          <span class="char-count" id="charCount" aria-live="polite">0 caracteres</span>
+        </div>
+
+        <textarea
+          id="businessBrief"
+          name="brief"
+          class="brief-input"
+          rows="9"
+          placeholder="Ej. Taller TorqueLab en Guadalajara. WhatsApp: +52 33 2914 7705. Servicios: Diagnóstico OEM $650 MXN, Afinación Mayor $2,450 MXN, Cambio de balatas $1,890 MXN…"
+          aria-describedby="briefHelp briefValidation"
+        ></textarea>
+
+        <p class="field-help" id="briefHelp">
+          Incluye moneda (MXN/USD), número de WhatsApp y precios numéricos para que el cotizador y el Excel se compilen con exactitud.
+        </p>
+        <p class="field-error" id="briefValidation" role="alert" hidden></p>
+
+        <!-- Optional Client Logo Uploader (PNG/JPG, max 2 MB) -->
+        <div class="client-logo-field" id="clientLogoField">
+          <div class="client-logo-head">
+            <label class="client-logo-label" for="clientLogoInput">Logotipo del negocio (Opcional · PNG/JPG)</label>
+            <span class="client-logo-limit">Máx. 2 MB</span>
+          </div>
+
+          <div class="client-logo-control" id="clientLogoDrop">
+            <input
+              type="file"
+              id="clientLogoInput"
+              class="client-logo-input"
+              accept="image/png,image/jpeg"
+              aria-describedby="clientLogoError"
+            >
+            <label class="client-logo-picker" for="clientLogoInput" id="clientLogoPickerLabel">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2"/>
+                <circle cx="7.5" cy="8.5" r="1.2"/>
+                <path d="m17 13.2-3.6-3.6a1 1 0 0 0-1.4 0L6.2 15.4"/>
+              </svg>
+              <span class="client-logo-picker-text">Subir imagen PNG o JPG</span>
+              <span class="client-logo-picker-hint">Si se omite, se genera monograma</span>
+            </label>
+
+            <div class="client-logo-preview" id="clientLogoPreview" hidden>
+              <div class="client-logo-thumb-wrap">
+                <img class="client-logo-thumb" id="clientLogoThumb" src="" alt="Vista previa del logotipo del negocio">
+              </div>
+              <div class="client-logo-meta">
+                <span class="client-logo-filename" id="clientLogoFilename"></span>
+                <span class="client-logo-filesize" id="clientLogoFilesize"></span>
+              </div>
+              <button type="button" class="btn-logo-remove" id="removeClientLogoBtn">Quitar</button>
+            </div>
+          </div>
+
+          <p class="field-error" id="clientLogoError" role="alert" hidden></p>
+        </div>
+
+        <!-- Engine mode selector (transparent Gemini vs Local deterministic) -->
+        <div class="engine-bar">
+          <div class="engine-info">
+            <span class="engine-dot" id="apiKeyDot" aria-hidden="true"></span>
+            <span class="engine-status-text" id="apiKeyStatusText">Verificando conexión con servidor…</span>
+          </div>
+          <label class="mode-toggle" for="localModeToggle">
+            <input type="checkbox" id="localModeToggle">
+            <span>Motor local sin clave</span>
+          </label>
+        </div>
+
+        <!-- Primary Gold CTA -->
+        <button type="submit" class="btn-forge" id="forgeBtn">
+          <span class="btn-forge-shimmer" aria-hidden="true"></span>
+          <span class="btn-forge-content">
+            <svg class="icon btn-forge-icon" id="forgeBtnIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="10 2 17 6 17 14 10 18 3 14 3 6"/>
+              <circle cx="10" cy="10" r="2.2"/>
+            </svg>
+            <span id="forgeBtnLabel">Forjar negocio completo (6 artefactos)</span>
+          </span>
+        </button>
+      </form>
+
+      <!-- Architecture specs summary -->
+      <div class="spec-footnote">
+        <div class="spec-row">
+          <span class="spec-k">Agentes</span>
+          <span class="spec-v">1 Extractor → 3 Paralelos → Auditor</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Compilador</span>
+          <span class="spec-v">HTML · PDFKit · XLSX · MD · JSON · ZIP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: PIPELINE + ARTIFACTS -->
+    <div class="workspace-right">
+      <!-- TOP RIGHT PANEL: 2. ORQUESTACIÓN MULTI-AGENTE -->
+      <section class="panel panel-pipeline" aria-labelledby="headingPipeline">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">Flujo SSE en tiempo real</p>
+            <h2 class="panel-title" id="headingPipeline">2. Orquestación multi-agente</h2>
+          </div>
+          <div class="pipeline-meta">
+            <span class="phase-pill" id="pipelinePhasePill" data-state="idle">En espera</span>
+            <span class="timer-readout" id="elapsedTimer" aria-label="Tiempo transcurrido">00.00s</span>
+          </div>
+        </div>
+
+        <!-- 6-Node Visual DAG + Dynamic SVG Connectors -->
+        <div class="dag-stage" id="dagStage">
+          <svg class="dag-connectors" id="dagConnectors" aria-hidden="true"></svg>
+
+          <div class="dag-grid" id="dagGrid">
+            <!-- Stage 1 -->
+            <div class="dag-col">
+              <article class="agent-node" id="node-extractor" data-node="extractor" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">1</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Extractor</h3>
+                  <p class="node-status" data-role="status">Normaliza catálogo y WhatsApp</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Stage 2 (Parallel Fan-out) -->
+            <div class="dag-col dag-col-parallel">
+              <div class="parallel-tag" aria-hidden="true">Promise.all · Paralelo</div>
+              <article class="agent-node" id="node-web" data-node="web" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">2A</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Web &amp; Cotizador</h3>
+                  <p class="node-status" data-role="status">Copy editorial sin clichés</p>
+                </div>
+              </article>
+
+              <article class="agent-node" id="node-commercial" data-node="commercial" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">2B</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Comercial &amp; PDF</h3>
+                  <p class="node-status" data-role="status">Alcance, WhatsApp y 3 anuncios</p>
+                </div>
+              </article>
+
+              <article class="agent-node" id="node-financial" data-node="financial" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">2C</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Financiero &amp; Excel</h3>
+                  <p class="node-status" data-role="status">Costos operativos y márgenes</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="dag-col">
+              <article class="agent-node" id="node-auditor" data-node="auditor" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">3</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Auditor</h3>
+                  <p class="node-status" data-role="status">Verifica precios &gt; 0 y coherencia</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="dag-col">
+              <article class="agent-node" id="node-compiler" data-node="compiler" data-state="idle">
+                <div class="node-ring-wrap" aria-hidden="true">
+                  <svg class="node-ring" viewBox="0 0 36 36">
+                    <circle class="ring-track" cx="18" cy="18" r="15"/>
+                    <circle class="ring-progress" cx="18" cy="18" r="15"/>
+                  </svg>
+                  <span class="node-code">4</span>
+                </div>
+                <div class="node-body">
+                  <h3 class="node-name">Compilador .zip</h3>
+                  <p class="node-status" data-role="status">Ensambla 6 archivos deterministas</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- UI STATE 3: ANIMATED SLIDE-DOWN TERRACOTTA ERROR CARD -->
+        <div class="error-drawer" id="errorDrawer" aria-hidden="true" inert>
+          <div class="error-drawer-inner">
+            <div class="error-card" role="alert">
+              <div class="error-card-head">
+                <div class="error-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 3.2 17.4 16a1 1 0 0 1-.86 1.5H3.46A1 1 0 0 1 2.6 16L10 3.2Z"/>
+                    <path d="M10 8v3.8"/>
+                    <circle cx="10" cy="14.2" r="0.7" fill="currentColor" stroke="none"/>
+                  </svg>
+                </div>
+                <div class="error-copy">
+                  <h3 class="error-title" id="errorTitle">Ejecución detenida</h3>
+                  <p class="error-message" id="errorMessage"></p>
+                </div>
+              </div>
+
+              <!-- Collapsible technical detail (handles long API errors cleanly) -->
+              <div class="accordion error-tech-accordion" id="errorTechAccordion">
+                <button type="button" class="accordion-trigger" id="errorTechToggle" aria-expanded="false" aria-controls="errorTechPanel">
+                  <span>Detalle técnico del fallo</span>
+                  <svg class="icon accordion-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4"/>
+                  </svg>
+                </button>
+                <div class="accordion-body" id="errorTechPanel">
+                  <div class="accordion-content">
+                    <pre class="error-tech-pre" id="errorTechText"></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="error-actions">
+                <button type="button" class="btn-retry" id="retryBtn">Reintentar</button>
+                <button type="button" class="btn-fallback" id="fallbackLocalBtn" hidden>Forjar con motor local (sin API key)</button>
+                <button type="button" class="btn-ghost-sm" id="dismissErrorBtn">Ocultar aviso</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Monospaced Telemetry Feed -->
+        <div class="telemetry-wrap">
+          <div class="telemetry-head">
+            <span class="telemetry-title">Telemetría en vivo</span>
+            <span class="telemetry-counter" id="telemetryCount">0 eventos</span>
+          </div>
+          <div class="telemetry-log" id="telemetryLog" role="log" aria-live="polite" aria-label="Registro de telemetría multi-agente" tabindex="0">
+            <div class="telemetry-line is-muted">
+              <span class="t-time">[00.00s]</span>
+              <span class="t-tag">[SYS]</span>
+              <span class="t-msg">Fábrica nodeZero en espera. Selecciona un ejemplo o escribe tu brief comercial.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM RIGHT PANEL: 3. PAQUETE DE ARTEFACTOS COMPLETO -->
+      <section class="panel panel-artifacts" id="artifactsPanel" data-ui-state="empty" aria-labelledby="headingArtifacts">
+        <div class="panel-header artifacts-header">
+          <div class="panel-title-wrap">
+            <p class="panel-kicker">Entregables compilados</p>
+            <h2 class="panel-title" id="headingArtifacts">3. Paquete de artefactos completo</h2>
+          </div>
+
+          <div class="artifacts-actions" id="artifactsHeaderActions" hidden>
+            <span class="audit-pill" id="auditScorePill">Auditoría —</span>
+            <a class="btn-zip" id="downloadZipBtn" href="#" download>
+              <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 3.5v9"/>
+                <path d="m6.5 9.5 3.5 3.5 3.5-3.5"/>
+                <path d="M4 15.5h12"/>
+              </svg>
+              <span id="downloadZipLabel">Descargar .zip</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live polite status region for screen readers -->
+        <div class="sr-only" id="srStatusRegion" role="status" aria-live="polite"></div>
+
+        <!-- UI STATE 1: VACÍO -->
+        <div class="state-empty" id="stateEmpty">
+          <div class="empty-frame">
+            <div class="empty-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="24" y="20" width="16" height="24" rx="8" stroke="currentColor" stroke-width="2"/>
+                <line x1="25" y1="39" x2="39" y2="25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="32" cy="6" r="2.8" fill="#12141A" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="54" cy="45" r="2.8" fill="#12141A" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="10" cy="45" r="2.8" fill="#12141A" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <h3 class="empty-title">Aún no hay artefactos compilados</h3>
+            <p class="empty-desc">
+              Al iniciar la orquestación se generarán 6 archivos listos para producción: sitio web con cotizador en vivo, propuesta comercial PDF con membrete, Excel financiero con fórmulas, kit WhatsApp, guía de despliegue y blueprint JSON empaquetados en <code>.zip</code>.
+            </p>
+            <button type="button" class="btn-secondary-outline" id="emptyQuickLoadBtn">Cargar ejemplo Pastelería Artesanal</button>
+          </div>
+        </div>
+
+        <!-- UI STATE 2 & READY: ARTIFACTS LIST + VIEWER -->
+        <div class="state-active" id="stateActive" hidden>
+          <!-- Business Header Strip + UI STATE 4 Long-Text Truncation + Expandable Accordion -->
+          <div class="forged-summary-card" id="forgedSummaryCard" hidden>
+            <div class="forged-summary-top">
+              <div class="forged-identity">
+                <h3 class="forged-business-title" id="forgedBusinessTitle" title=""></h3>
+                <p class="forged-business-meta" id="forgedBusinessMeta"></p>
+              </div>
+              <button type="button" class="accordion-pill-btn" id="businessDetailToggle" aria-expanded="false" aria-controls="businessDetailPanel">
+                <span>Ver resumen y auditoría</span>
+                <svg class="icon accordion-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4 6 4 4 4-4"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="accordion-body" id="businessDetailPanel">
+              <div class="accordion-content forged-detail-grid">
+                <div class="detail-block">
+                  <span class="detail-label">Propuesta de valor y descripción completa</span>
+                  <p class="detail-text" id="forgedFullDescription"></p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">Verificaciones del Auditor</span>
+                  <ul class="audit-checks-list" id="auditChecksList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Artifacts Grid (Staggered fade-up appearance) -->
+          <div class="files-section">
+            <div class="files-section-head">
+              <span class="field-overline">6 archivos del paquete</span>
+              <span class="files-progress-text" id="filesProgressText">0 / 6 compilados</span>
+            </div>
+            <ul class="files-grid" id="filesGrid" aria-label="Lista de artefactos generados"></ul>
+          </div>
+
+          <!-- Viewer Tabs with Animated Sliding Underline -->
+          <div class="viewer-shell">
+            <div class="tabs-bar-wrap">
+              <div class="tabs-bar" role="tablist" aria-label="Visor de artefactos" id="viewerTabs">
+                <span class="tab-underline" id="tabUnderline" aria-hidden="true"></span>
+                <button type="button" class="tab-btn is-active" role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web" data-tab="web" tabindex="0">Sitio Web + Cotizador</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-pdf" aria-selected="false" aria-controls="panel-pdf" data-tab="pdf" tabindex="-1">Propuesta PDF</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-excel" aria-selected="false" aria-controls="panel-excel" data-tab="excel" tabindex="-1">Finanzas Excel</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-whatsapp" aria-selected="false" aria-controls="panel-whatsapp" data-tab="whatsapp" tabindex="-1">Kit WhatsApp</button>
+                <button type="button" class="tab-btn" role="tab" id="tab-readme" aria-selected="false" aria-controls="panel-readme" data-tab="readme" tabindex="-1">Guía Despliegue</button>
+              </div>
+            </div>
+
+            <!-- Diagonal Skeleton Shimmer during Loading State -->
+            <div class="viewer-skeleton" id="viewerSkeleton" aria-hidden="true">
+              <div class="skel-bar skel-w-45"></div>
+              <div class="skel-bar skel-w-75 skel-lg"></div>
+              <div class="skel-grid">
+                <div class="skel-card"></div>
+                <div class="skel-card"></div>
+                <div class="skel-card"></div>
+              </div>
+              <div class="skel-box"></div>
+            </div>
+
+            <!-- Tab Panels -->
+            <div class="viewer-panels" id="viewerPanels" hidden>
+              <!-- TAB 1: Live Website + Interactive Quote Builder iframe -->
+              <div class="tab-panel is-active" role="tabpanel" id="panel-web" aria-labelledby="tab-web">
+                <div class="preview-toolbar">
+                  <div class="preview-url-bar">
+                    <span class="dot-gold" aria-hidden="true"></span>
+                    <span class="preview-url-text" id="webPreviewUrlText">index.html · Cotizador activo</span>
+                  </div>
+                  <div class="preview-toolbar-actions">
+                    <div class="viewport-switch" role="group" aria-label="Ancho de previsualización">
+                      <button type="button" class="vp-btn is-active" data-vp="desktop">Escritorio</button>
+                      <button type="button" class="vp-btn" data-vp="mobile">390px</button>
+                    </div>
+                    <a class="btn-inline-link" id="openWebNewTab" href="#" target="_blank" rel="noopener noreferrer">Abrir aparte</a>
+                  </div>
+                </div>
+                <div class="iframe-stage" id="webIframeStage" data-viewport="desktop">
+                  <iframe id="webPreviewFrame" class="live-iframe" title="Vista previa en vivo del sitio web y cotizador generado"></iframe>
+                </div>
+              </div>
+
+              <!-- TAB 2: PDF Proposal Viewer -->
+              <div class="tab-panel" role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" hidden>
+                <div class="preview-toolbar">
+                  <span class="preview-url-text">Propuesta_Comercial.pdf · Membrete del negocio</span>
+                  <div class="preview-toolbar-actions">
+                    <a class="btn-inline-link" id="openPdfNewTab" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                    <a class="btn-inline-link is-gold" id="downloadPdfBtn" href="#" download>Descargar PDF</a>
+                  </div>
+                </div>
+                <div class="pdf-split">
+                  <iframe id="pdfPreviewFrame" class="pdf-iframe" title="Vista previa de Propuesta_Comercial.pdf"></iframe>
+                  <div class="pdf-summary-pane" id="pdfSummaryPane"></div>
+                </div>
+              </div>
+
+              <!-- TAB 3: Financial Excel Model Preview -->
+              <div class="tab-panel" role="tabpanel" id="panel-excel" aria-labelledby="tab-excel" hidden>
+                <div class="preview-toolbar">
+                  <span class="preview-url-text">Presupuesto_y_Margenes.xlsx · 3 hojas con fórmulas dinámicas</span>
+                  <a class="btn-inline-link is-gold" id="downloadExcelBtn" href="#" download>Descargar .xlsx</a>
+                </div>
+                <div class="excel-preview" id="excelPreview"></div>
+              </div>
+
+              <!-- TAB 4: WhatsApp Sales Kit -->
+              <div class="tab-panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" hidden>
+                <div class="preview-toolbar">
+                  <span class="preview-url-text">Kit_Ventas_WhatsApp.md · Perfil, 3 respuestas y 3 anuncios</span>
+                  <div class="preview-toolbar-actions">
+                    <a class="btn-inline-link" id="directWaTestLink" href="#" target="_blank" rel="noopener noreferrer">Probar wa.me</a>
+                    <a class="btn-inline-link is-gold" id="downloadWaBtn" href="#" download>Descargar .md</a>
+                  </div>
+                </div>
+                <div class="whatsapp-preview" id="whatsappPreview"></div>
+              </div>
+
+              <!-- TAB 5: Deployment Guide + Audited Blueprint JSON -->
+              <div class="tab-panel" role="tabpanel" id="panel-readme" aria-labelledby="tab-readme" hidden>
+                <div class="preview-toolbar">
+                  <span class="preview-url-text">README_Arranque.md + Blueprint_Auditado.json</span>
+                  <div class="preview-toolbar-actions">
+                    <a class="btn-inline-link" id="downloadBlueprintBtn" href="#" download>Blueprint .json</a>
+                    <a class="btn-inline-link is-gold" id="downloadReadmeBtn" href="#" download>Descargar README</a>
+                  </div>
+                </div>
+                <div class="readme-preview" id="readmePreview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- MCP CONNECTION & SESSION KEY MODAL (<dialog> native focus trap)        -->
+  <!-- ====================================================================== -->
+  <dialog class="mcp-dialog" id="mcpDialog" aria-labelledby="mcpDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="panel-kicker">Model Context Protocol · JSON-RPC 2.0</p>
+          <h2 class="dialog-title" id="mcpDialogTitle">Conexión MCP y motor Gemini</h2>
+        </div>
+        <button type="button" class="dialog-close" id="closeMcpBtn" aria-label="Cerrar diálogo de conexión MCP">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="mcp-meta-grid">
+          <div class="mcp-kv">
+            <span class="detail-label">Endpoint HTTP</span>
+            <code class="mono-inline" id="mcpEndpointUrl">http://localhost:3000/mcp</code>
+          </div>
+          <div class="mcp-kv">
+            <span class="detail-label">Herramienta expuesta</span>
+            <code class="mono-inline">forjar_negocio</code>
+          </div>
+          <div class="mcp-kv">
+            <span class="detail-label">Framing Deska</span>
+            <code class="mono-inline">frame-ancestors *</code>
+          </div>
+        </div>
+
+        <div class="mcp-code-block">
+          <div class="mcp-code-head">
+            <span>Configuración cliente MCP / JSON-RPC</span>
+            <button type="button" class="btn-ghost-sm" id="copyMcpConfigBtn">Copiar JSON</button>
+          </div>
+          <pre class="code-pre" id="mcpSnippet"></pre>
+        </div>
+
+        <div class="mcp-test-row">
+          <button type="button" class="btn-secondary-outline" id="testMcpBtn">Probar tools/list en vivo</button>
+          <span class="mcp-test-result" id="mcpTestResult" role="status"></span>
+        </div>
+
+        <hr class="dialog-divider">
+
+        <div class="session-key-block">
+          <label class="field-label" for="sessionApiKeyInput">Clave GEMINI_API_KEY de sesión (opcional)</label>
+          <p class="field-help">
+            Si aún no guardaste tu clave en <code>.env</code>, puedes pegarla aquí temporalmente en memoria del navegador para ejecutar <code>gemini-2.5-flash</code> sin reiniciar el servidor.
+          </p>
+          <div class="session-key-row">
+            <input type="password" id="sessionApiKeyInput" class="text-input" placeholder="AIza…" autocomplete="off">
+            <button type="button" class="btn-secondary-outline" id="saveSessionKeyBtn">Aplicar</button>
+          </div>
+          <span class="session-key-msg" id="sessionKeyMsg" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
