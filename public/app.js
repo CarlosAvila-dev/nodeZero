@@ -1204,7 +1204,7 @@
     state.sessionApiKey = val;
     if (val) {
       dom.localModeToggle.checked = false;
-      dom.sessionKeyMsg.textContent = 'Clave aplicada en memoria de esta sesión (gemini-2.5-flash).';
+      dom.sessionKeyMsg.textContent = 'Clave aplicada en memoria de esta sesión (gemini-3.5-flash-lite).';
       updateEngineStatusUI();
     } else {
       dom.sessionKeyMsg.textContent = 'Clave de sesión limpiada.';
@@ -1217,8 +1217,8 @@
     if (hasKey) {
       dom.apiKeyDot.dataset.status = 'ready';
       dom.apiKeyStatusText.textContent = state.sessionApiKey
-        ? 'Clave de sesión activa · gemini-2.5-flash'
-        : 'GEMINI_API_KEY detectada · gemini-2.5-flash';
+        ? 'Clave de sesión activa · gemini-3.5-flash-lite'
+        : 'GEMINI_API_KEY detectada · gemini-3.5-flash-lite';
     } else {
       dom.apiKeyDot.dataset.status = 'missing';
       dom.apiKeyStatusText.textContent = 'GEMINI_API_KEY vacía en .env';
