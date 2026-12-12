@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{BUSINESS_NAME}} — {{TAGLINE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link id="siteFavicon" rel="icon" href="{{FAVICON_HREF}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Default: Grafito & Latón */
+      --bg-page: #12141A;
+      --bg-surface: #181B22;
+      --bg-elevated: #20242E;
+      --border-line: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(197, 168, 128, 0.38);
+      --text-main: #F3F2EE;
+      --text-muted: #A4A9B5;
+      --accent: #C5A880;
+      --accent-strong: #D4AF37;
+      --accent-ink: #12141A;
+      --badge-bg: rgba(197, 168, 128, 0.12);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    body[data-archetype="editorial-marfil"] {
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --bg-page: #F6F3EC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFEAE0;
+      --border-line: rgba(23, 25, 30, 0.11);
+      --border-strong: rgba(138, 102, 50, 0.42);
+      --text-main: #17191E;
+      --text-muted: #525763;
+      --accent: #8A6632;
+      --accent-strong: #735324;
+      --accent-ink: #FAF8F4;
+      --badge-bg: rgba(138, 102, 50, 0.1);
+      --shadow-card: 0 10px 28px rgba(23, 25, 30, 0.06);
+    }
+
+    body[data-archetype="industrial-bold"] {
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --bg-page: #ECEEF0;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E1E4E8;
+      --border-line: rgba(18, 20, 25, 0.16);
+      --border-strong: rgba(18, 20, 25, 0.65);
+      --text-main: #121419;
+      --text-muted: #4A505C;
+      --accent: #A65827;
+      --accent-strong: #8D481E;
+      --accent-ink: #FFFFFF;
+      --badge-bg: rgba(166, 88, 39, 0.11);
+      --shadow-card: 0 6px 0 rgba(18, 20, 25, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-block-start: 80px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 32px);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 10px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+    }
+    .brand-logo-img {
+      display: block;
+      height: 36px;
+      max-width: 132px;
+      width: auto;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+    [hidden] { display: none !important; }
+    .brand-meta {
+      min-width: 0;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .brand-city {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: var(--text-main); background: var(--bg-elevated); }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 150ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible, .nav-link:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { background: var(--accent-strong); }
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-line);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(44px, 7vw, 84px) clamp(32px, 5vw, 56px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--badge-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin: 0 0 26px;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .metric-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .metric-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .metric-label { font-size: 0.86rem; color: var(--text-muted); }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+
+    /* Sections */
+    section.block {
+      padding-block: clamp(36px, 6vw, 68px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .section-head {
+      margin-bottom: 26px;
+      max-width: 66ch;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      text-wrap: balance;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .pillar-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      margin: 0 0 8px;
+    }
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    /* Interactive Quote Builder */
+    .cotizador-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .catalog-list {
+      display: grid;
+      gap: 12px;
+    }
+    .catalog-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 180ms var(--ease-out), background-color 180ms ease;
+    }
+    .catalog-row.is-selected {
+      border-color: var(--border-strong);
+      background: color-mix(in srgb, var(--bg-surface) 92%, var(--accent) 8%);
+    }
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .item-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin: 0 0 4px;
+      overflow-wrap: break-word;
+    }
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+    .item-price {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+    .item-unit {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: calc(var(--radius-sm) - 2px);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 140ms ease, transform 120ms var(--ease-out);
+    }
+    .step-btn:active { transform: scale(0.92); }
+    @media (hover: hover) and (pointer: fine) {
+      .step-btn:hover { background: var(--bg-surface); }
+    }
+    .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .step-qty {
+      min-width: 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Summary Panel */
+    .summary-card {
+      position: sticky;
+      top: 82px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .summary-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .clear-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .clear-btn:hover { color: var(--text-main); background: var(--bg-elevated); }
+    }
+    .summary-lines {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .summary-empty {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 16px 12px;
+      border: 1px dashed var(--border-line);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.88rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .summary-line-name {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .summary-line-amount {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .summary-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      margin-bottom: 16px;
+    }
+    .total-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+    .total-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-strong);
+    }
+    .field-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .field-group input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-line);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+    .summary-cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .summary-cta-stack .btn { width: 100%; }
+    .copy-feedback {
+      min-height: 20px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Process & FAQ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .step-card h3 { font-size: 0.98rem; margin: 0 0 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 780px;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 0;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 28px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-inner a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cotizador-layout, .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary-card { position: static; }
+      .nav-link { display: none; }
+    }
+    @media (max-width: 480px) {
+      .catalog-row { flex-direction: column; align-items: stretch; }
+      .stepper { align-self: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body data-archetype="{{ARCHETYPE_SLUG}}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <img class="brand-logo-img" id="brandLogoImg" src="" alt="" hidden>
+        <div class="brand-monogram" id="brandMonogram" aria-hidden="true">NZ</div>
+        <div class="brand-meta">
+          <p class="brand-name" id="headerName">{{BUSINESS_NAME}}</p>
+          <div class="brand-city" id="headerCity">{{BUSINESS_LOCATION}}</div>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="#servicios">Ventajas</a>
+        <a class="nav-link" href="#cotizador">Cotizador</a>
+        <a class="nav-link" href="#faq">Preguntas</a>
+        <a class="btn btn-primary" href="#cotizador">Cotizar ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" id="heroIndustry">{{BUSINESS_INDUSTRY}}</span>
+          <h1 id="heroHeadline">{{HERO_HEADLINE}}</h1>
+          <p class="hero-lead" id="heroSubheadline">{{HERO_SUBHEADLINE}}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cotizador" id="heroPrimaryCta">{{PRIMARY_CTA}}</a>
+            <a class="btn btn-secondary" id="heroWhatsappDirect" href="#" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Resumen operativo">
+          <h2 class="hero-card-title">Datos operativos verificados</h2>
+          <ul class="metric-list" id="heroMetrics"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Propuesta de valor</p>
+          <h2 class="section-title">Estándar de servicio sin letras pequeñas</h2>
+          <p class="section-sub" id="valueSummary"></p>
+        </div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="cotizador">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Cotizador en vivo</p>
+          <h2 class="section-title">Calcula tu presupuesto y envíalo por WhatsApp</h2>
+          <p class="section-sub" id="quoteSubtitle"></p>
+        </div>
+        <div class="cotizador-layout">
+          <div class="catalog-list" id="catalogList" aria-label="Catálogo de productos y servicios"></div>
+
+          <aside class="summary-card" aria-label="Resumen de cotización">
+            <div class="summary-header">
+              <h3>Tu desglose</h3>
+              <button type="button" class="clear-btn" id="clearQuoteBtn">Limpiar</button>
+            </div>
+            <ul class="summary-lines" id="summaryLines" aria-live="polite"></ul>
+            <div class="summary-total-row">
+              <span class="total-label">Total estimado</span>
+              <span class="total-value" id="summaryTotal">$0.00</span>
+            </div>
+            <div class="field-group">
+              <label for="clientName">Tu nombre (opcional)</label>
+              <input id="clientName" type="text" placeholder="Ej. Mariana López" autocomplete="name">
+            </div>
+            <div class="field-group">
+              <label for="clientNote">Fecha deseada o comentario</label>
+              <input id="clientNote" type="text" placeholder="Ej. Para el próximo viernes por la tarde">
+            </div>
+            <div class="summary-cta-stack">
+              <a class="btn btn-primary" id="whatsappSendBtn" href="#" target="_blank" rel="noopener noreferrer">
+                Enviar cotización por WhatsApp
+              </a>
+              <button type="button" class="btn btn-secondary" id="copyQuoteBtn">Copiar desglose</button>
+            </div>
+            <div class="copy-feedback" id="copyFeedback" role="status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="proceso">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Cómo trabajamos</p>
+          <h2 class="section-title">Proceso claro de principio a entrega</h2>
+        </div>
+        <div class="process-grid" id="processGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Preguntas frecuentes</p>
+          <h2 class="section-title">Respuestas directas antes de agendar</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerBrand">{{BUSINESS_NAME}}</span>
+      <span>Forjado con <strong>nodeZero</strong></span>
+    </div>
+  </footer>
+
+  <script>
+    window.__NODEZERO_DATA__ = {{DATA_JSON}};
+  </script>
+  <script>
+    (function () {
+      const data = window.__NODEZERO_DATA__;
+      if (!data || !data.business) return;
+
+      const { business, web, catalog, brand } = data;
+      const currency = business.currency || 'MXN';
+      const locale = currency === 'USD' ? 'en-US' : 'es-MX';
+      const fmt = new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 2 });
+      const phone = String(business.whatsapp || '').replace(/\D/g, '') || '5215500000000';
+
+      const initials = (brand && brand.initials) || (business.name || 'NZ')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('') || 'NZ';
+
+      const logoImgEl = document.getElementById('brandLogoImg');
+      const monogramEl = document.getElementById('brandMonogram');
+      if (brand && brand.hasClientLogo && brand.logoSrc && logoImgEl) {
+        logoImgEl.src = brand.logoSrc;
+        logoImgEl.alt = `Logotipo de ${business.name}`;
+        logoImgEl.hidden = false;
+        if (monogramEl) monogramEl.hidden = true;
+      } else if (monogramEl) {
+        monogramEl.textContent = initials;
+        if (brand && brand.accent) monogramEl.style.background = brand.accent;
+        if (brand && brand.accentInk) monogramEl.style.color = brand.accentInk;
+        monogramEl.hidden = false;
+        if (logoImgEl) logoImgEl.hidden = true;
+      }
+      document.getElementById('headerName').textContent = business.name;
+      document.getElementById('headerCity').textContent = [business.location, business.hours].filter(Boolean).join(' · ');
+      document.getElementById('heroIndustry').textContent = business.industry;
+      document.getElementById('heroHeadline').textContent = web.heroHeadline;
+      document.getElementById('heroSubheadline').textContent = web.heroSubheadline;
+      document.getElementById('heroPrimaryCta').textContent = web.primaryCta || 'Armar cotización';
+      document.getElementById('valueSummary').textContent = web.valueProposition || business.tagline || '';
+      document.getElementById('quoteSubtitle').textContent = web.quoteInstruction || 'Selecciona las cantidades que necesitas y genera tu pedido inmediato.';
+      document.getElementById('footerBrand').textContent = `${business.name} · ${business.location || ''} · WhatsApp +${phone}`;
+
+      const directMsg = encodeURIComponent(`Hola ${business.name}, vengo de su sitio web y me gustaría recibir información.`);
+      document.getElementById('heroWhatsappDirect').href = `https://wa.me/${phone}?text=${directMsg}`;
+
+      // Operational metrics card
+      const minPrice = Math.min(...catalog.map((i) => Number(i.price) || 0));
+      const metrics = [
+        { label: 'Servicios / Productos', value: `${catalog.length} opciones` },
+        { label: 'Tarifa inicial', value: fmt.format(minPrice) },
+        { label: 'Atención directa', value: `+${phone}` },
+        { label: 'Respuesta típica', value: business.responseTime || 'Menos de 30 min' }
+      ];
+      document.getElementById('heroMetrics').innerHTML = metrics
+        .map((m) => `<li class="metric-item"><span class="metric-label">${escapeHtml(m.label)}</span><span class="metric-value">${escapeHtml(m.value)}</span></li>`)
+        .join('');
+
+      // Pillars
+      document.getElementById('pillarsGrid').innerHTML = (web.valuePillars || [])
+        .map((p, idx) => `
+          <article class="pillar-card">
+            <span class="pillar-index">0${idx + 1}</span>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+          </article>
+        `).join('');
+
+      // Process
+      document.getElementById('processGrid').innerHTML = (web.processSteps || [])
+        .map((s, idx) => `
+          <article class="step-card">
+            <div class="step-num">PASO 0${idx + 1}</div>
+            <h3>${escapeHtml(s.title)}</h3>
+            <p>${escapeHtml(s.description)}</p>
+          </article>
+        `).join('');
+
+      // FAQ
+      document.getElementById('faqList').innerHTML = (web.faq || [])
+        .map((f, idx) => `
+          <details class="faq-item"${idx === 0 ? ' open' : ''}>
+            <summary>${escapeHtml(f.question)}</summary>
+            <p class="faq-body">${escapeHtml(f.answer)}</p>
+          </details>
+        `).join('');
+
+      // Quote state
+      const quantities = new Map();
+      catalog.forEach((item, idx) => quantities.set(item.id, idx === 0 ? 1 : 0));
+
+      const catalogListEl = document.getElementById('catalogList');
+      const summaryLinesEl = document.getElementById('summaryLines');
+      const summaryTotalEl = document.getElementById('summaryTotal');
+      const waBtn = document.getElementById('whatsappSendBtn');
+      const clientNameInput = document.getElementById('clientName');
+      const clientNoteInput = document.getElementById('clientNote');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function renderCatalog() {
+        catalogListEl.innerHTML = catalog.map((item) => {
+          const qty = quantities.get(item.id) || 0;
+          return `
+            <article class="catalog-row ${qty > 0 ? 'is-selected' : ''}" data-id="${escapeHtml(item.id)}">
+              <div class="item-info">
+                <div class="item-cat">${escapeHtml(item.category || 'Servicio')}</div>
+                <h3 class="item-name">${escapeHtml(item.name)}</h3>
+                <p class="item-desc">${escapeHtml(item.description || '')}</p>
+                <div class="item-price">${fmt.format(item.price)} <span class="item-unit">/ ${escapeHtml(item.unit || 'unidad')}</span></div>
+              </div>
+              <div class="stepper" role="group" aria-label="Cantidad para ${escapeHtml(item.name)}">
+                <button type="button" class="step-btn" data-action="dec" data-id="${escapeHtml(item.id)}" aria-label="Disminuir ${escapeHtml(item.name)}" ${qty === 0 ? 'disabled' : ''}>−</button>
+                <span class="step-qty" aria-live="polite">${qty}</span>
+                <button type="button" class="step-btn" data-action="inc" data-id="${escapeHtml(item.id)}" aria-label="Aumentar ${escapeHtml(item.name)}">+</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function buildQuoteText() {
+        const selected = catalog.filter((i) => (quantities.get(i.id) || 0) > 0);
+        const total = selected.reduce((sum, i) => sum + i.price * (quantities.get(i.id) || 0), 0);
+        const lines = [`Hola ${business.name}, quiero confirmar esta cotización:`];
+        if (selected.length === 0) {
+          lines.push('• Aún no selecciono partidas, me gustaría asesoría.');
+        } else {
+          selected.forEach((item) => {
+            const q = quantities.get(item.id) || 0;
+            lines.push(`• ${q}x ${item.name} (${fmt.format(item.price)} c/u) = ${fmt.format(q * item.price)}`);
+          });
+          lines.push(`Total estimado: ${fmt.format(total)} ${currency}`);
+        }
+        const nameVal = clientNameInput.value.trim();
+        const noteVal = clientNoteInput.value.trim();
+        if (nameVal) lines.push(`Cliente: ${nameVal}`);
+        if (noteVal) lines.push(`Notas: ${noteVal}`);
+        return { text: lines.join('\n'), total, selected };
+      }
+
+      function renderSummary() {
+        const { text, total, selected } = buildQuoteText();
+        if (selected.length === 0) {
+          summaryLinesEl.innerHTML = '<li class="summary-empty">Agrega uno o más servicios del catálogo para calcular tu total al instante.</li>';
+        } else {
+          summaryLinesEl.innerHTML = selected.map((item) => {
+            const q = quantities.get(item.id) || 0;
+            return `
+              <li class="summary-line">
+                <span class="summary-line-name">${q} × ${escapeHtml(item.name)}</span>
+                <span class="summary-line-amount">${fmt.format(q * item.price)}</span>
+              </li>
+            `;
+          }).join('');
+        }
+        summaryTotalEl.textContent = fmt.format(total);
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      }
+
+      catalogListEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('.step-btn');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const current = quantities.get(id) || 0;
+        const next = btn.dataset.action === 'inc' ? Math.min(99, current + 1) : Math.max(0, current - 1);
+        quantities.set(id, next);
+        renderCatalog();
+        renderSummary();
+      });
+
+      document.getElementById('clearQuoteBtn').addEventListener('click', () => {
+        catalog.forEach((item) => quantities.set(item.id, 0));
+        renderCatalog();
+        renderSummary();
+        copyFeedback.textContent = '';
+      });
+
+      [clientNameInput, clientNoteInput].forEach((input) => {
+        input.addEventListener('input', renderSummary);
+      });
+
+      document.getElementById('copyQuoteBtn').addEventListener('click', async () => {
+        const { text } = buildQuoteText();
+        try {
+          await navigator.clipboard.writeText(text);
+          copyFeedback.textContent = 'Desglose copiado al portapapeles.';
+        } catch {
+          copyFeedback.textContent = 'Usa el botón de WhatsApp para enviar el desglose.';
+        }
+        window.setTimeout(() => { copyFeedback.textContent = ''; }, 3000);
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      renderCatalog();
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>
