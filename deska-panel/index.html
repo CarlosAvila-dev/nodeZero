@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nodeZero — Community Panel</title>
+  <style>
+    :root {
+      --bg: #12141a;
+      --surface: #181b22;
+      --surface-2: #1f232c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f2ee;
+      --muted: #9ca3af;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --green: #34c77b;
+      --red: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      background: var(--surface-2);
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--gold);
+      color: #111318;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-bar.visible {
+      display: flex;
+    }
+
+    .status-bar.error {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--red);
+    }
+
+    .status-bar.done {
+      border-color: rgba(52, 199, 123, 0.4);
+      color: var(--green);
+    }
+
+    .results {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .results.visible {
+      display: flex;
+    }
+
+    .results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .results-title {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .results-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .zip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #111318;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .files-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 6px;
+    }
+
+    .file-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .file-link:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .file-link span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>nodeZero</span>
+      </div>
+      <span class="badge">Deska Panel</span>
+    </header>
+
+    <div class="presets" role="group" aria-label="Ejemplos de negocio">
+      <button type="button" class="preset-btn active" data-preset="pasteleria">Pastelería Artesanal</button>
+      <button type="button" class="preset-btn" data-preset="taller">Taller Mecánico Pro</button>
+      <button type="button" class="preset-btn" data-preset="consultoria">Consultoría B2B</button>
+    </div>
+
+    <textarea id="briefInput" placeholder="Describe tu negocio, ciudad, WhatsApp y catálogo con precios..."></textarea>
+
+    <div class="actions">
+      <button type="button" id="generateBtn" class="btn-primary">Generar paquete (.zip)</button>
+    </div>
+
+    <div id="statusBar" class="status-bar">
+      <span id="statusText">Listo</span>
+      <button type="button" id="fallbackBtn" class="preset-btn" style="display:none;flex:0 0 auto;">Usar modo local</button>
+    </div>
+
+    <section id="resultsSection" class="results" aria-live="polite">
+      <div class="results-head">
+        <div>
+          <div id="bizTitle" class="results-title"></div>
+          <div id="bizMeta" class="results-meta"></div>
+        </div>
+        <a id="zipDownload" class="zip-btn" href="#" target="_blank" rel="noopener noreferrer">Descargar .zip</a>
+      </div>
+      <div id="filesList" class="files-list"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const API_BASE = "https://nodezero-production.up.railway.app";
+
+      const PRESETS = {
+        pasteleria: {
+          archetype: "editorial-marfil",
+          brief:
+            "Maison Crème — Pastelería y Repostería Artesanal en Roma Norte, CDMX.\n" +
+            "WhatsApp: +52 55 4820 1930. Horario: Mar a Dom 9:00 a 20:00.\n" +
+            "Catálogo con precios reales en MXN:\n" +
+            "- Pastel de Tres Leches con Vainilla de Papantla (12 porciones, bizcocho húmedo y crema batida natural): $780 MXN / pieza\n" +
+            "- Tarta Vasca de Queso Quemado (8 porciones, horneado diario de centro cremoso): $640 MXN / pieza\n" +
+            "- Caja de 12 Macarons de Temporada (pistache, frambuesa, vainilla y cacao 70%): $460 MXN / caja\n" +
+            "- Pastel Personalizado de Celebración (20 porciones, diseño floral minimalista): $1,650 MXN / pieza\n" +
+            "- Mesa de Postres Boutique para Eventos (50 piezas surtidas con montaje en sitio): $3,200 MXN / evento"
+        },
+        taller: {
+          archetype: "industrial-bold",
+          brief:
+            "TorqueLab Garage — Taller Mecánico y Diagnóstico Automotriz Especializado en Zapopan, Guadalajara.\n" +
+            "WhatsApp: +52 33 2914 7705. Horario: Lun a Vie 8:00 a 18:30, Sáb 8:30 a 14:00.\n" +
+            "Servicios con precios vigentes en MXN:\n" +
+            "- Diagnóstico con Escáner OEM y Revisión de 40 Puntos (reporte digital en PDF): $650 MXN / servicio\n" +
+            "- Afinación Mayor Completa (aceite sintético 5W-30, filtros OEM y bujías iridio): $2,450 MXN / servicio\n" +
+            "- Cambio de Balatas Cerámicas y Rectificado de Discos Delanteros: $1,890 MXN / servicio\n" +
+            "- Servicio de Suspensión, Alineación y Balanceo Computarizado 3D: $1,350 MXN / servicio\n" +
+            "- Inspección Pre-Compra a Domicilio con Prueba de Ruta y Reporte Fotográfico: $1,100 MXN / visita"
+        },
+        consultoria: {
+          archetype: "grafito-laton",
+          brief:
+            "Vértice Operativo — Consultoría Comercial y Arquitectura de Procesos B2B en Monterrey (atención remota LATAM).\n" +
+            "WhatsApp: +52 81 3045 8820. Horario: Lun a Vie 9:00 a 18:00.\n" +
+            "Portafolio de servicios en USD:\n" +
+            "- Auditoría de Embudo Comercial y CRM (diagnóstico completo + hoja de ruta 90 días): $1,200 USD / proyecto\n" +
+            "- Implementación de Pipeline B2B y Automatización de Cotizaciones: $2,850 USD / proyecto\n" +
+            "- Taller Ejecutivo de Cierre Consultivo para Equipos Comerciales (hasta 12 personas): $1,600 USD / sesión\n" +
+            "- Acompañamiento Director Comercial Fraccional (tablero KPI y sesiones semanales): $2,200 USD / mes"
+        }
+      };
+
+      const NODE_LABELS = {
+        extractor: "Agente Extractor",
+        web: "Web & Cotizador",
+        commercial: "Comercial & PDF",
+        financial: "Financiero & Excel",
+        auditor: "Agente Auditor",
+        compiler: "Compilador .zip"
+      };
+
+      const briefInput = document.getElementById("briefInput");
+      const generateBtn = document.getElementById("generateBtn");
+      const statusBar = document.getElementById("statusBar");
+      const statusText = document.getElementById("statusText");
+      const fallbackBtn = document.getElementById("fallbackBtn");
+      const resultsSection = document.getElementById("resultsSection");
+      const bizTitle = document.getElementById("bizTitle");
+      const bizMeta = document.getElementById("bizMeta");
+      const zipDownload = document.getElementById("zipDownload");
+      const filesList = document.getElementById("filesList");
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+
+      let activeArchetype = "editorial-marfil";
+
+      function selectPreset(key) {
+        const preset = PRESETS[key];
+        if (!preset) return;
+        activeArchetype = preset.archetype;
+        briefInput.value = preset.brief;
+        presetButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.preset === key);
+        });
+      }
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => selectPreset(btn.dataset.preset));
+      });
+
+      selectPreset("pasteleria");
+
+      function setStatus(text, kind) {
+        statusBar.className = "status-bar visible" + (kind ? " " + kind : "");
+        statusText.textContent = text;
+      }
+
+      function renderResults(data) {
+        const biz = data.business || {};
+        const count = Array.isArray(data.catalog) ? data.catalog.length : 0;
+        const secs = data.elapsedMs ? (data.elapsedMs / 1000).toFixed(1) + "s" : "";
+
+        bizTitle.textContent = biz.name || "Paquete generado";
+        bizMeta.textContent = [biz.industry, biz.city, count ? count + " servicios" : "", secs]
+          .filter(Boolean)
+          .join(" · ");
+
+        zipDownload.href = API_BASE + (data.zipUrl || "");
+        zipDownload.download = data.zipFilename || "nodeZero-pack.zip";
+
+        filesList.innerHTML = "";
+        (data.files || []).forEach((file) => {
+          const a = document.createElement("a");
+          a.className = "file-link";
+          a.href = API_BASE + file.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = file.filename;
+
+          const sub = document.createElement("span");
+          sub.textContent = file.kind || "Archivo";
+          a.appendChild(sub);
+          filesList.appendChild(a);
+        });
+
+        resultsSection.classList.add("visible");
+      }
+
+      async function runForge(mode) {
+        const brief = briefInput.value.trim();
+        if (brief.length < 10) {
+          setStatus("Escribe al menos 10 caracteres sobre el negocio.", "error");
+          return;
+        }
+
+        generateBtn.disabled = true;
+        fallbackBtn.style.display = "none";
+        resultsSection.classList.remove("visible");
+        setStatus("Conectando con nodeZero...", "");
+
+        try {
+          const response = await fetch(API_BASE + "/api/forge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              brief,
+              archetype: activeArchetype,
+              mode: mode || "ai"
+            })
+          });
+
+          if (!response.ok || !response.body) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+
+            const blocks = buffer.split("\n\n");
+            buffer = blocks.pop() || "";
+
+            for (const block of blocks) {
+              let eventName = "message";
+              let dataStr = "";
+              for (const line of block.split("\n")) {
+                if (line.startsWith("event:")) eventName = line.slice(6).trim();
+                else if (line.startsWith("data:")) dataStr += line.slice(5).trim();
+              }
+              if (!dataStr) continue;
+
+              const payload = JSON.parse(dataStr);
+              if (eventName === "node:start") {
+                setStatus("Ejecutando " + (NODE_LABELS[payload.node] || payload.node) + "...", "");
+              } else if (eventName === "pipeline:complete") {
+                setStatus("Paquete compilado y listo para descargar.", "done");
+                renderResults(payload);
+              } else if (eventName === "pipeline:error") {
+                setStatus(payload.message || "Error al generar el paquete.", "error");
+                if (payload.canUseLocalFallback) {
+                  fallbackBtn.style.display = "inline-block";
+                }
+              }
+            }
+          }
+        } catch (err) {
+          setStatus("Error de red: " + (err && err.message ? err.message : String(err)), "error");
+        } finally {
+          generateBtn.disabled = false;
+        }
+      }
+
+      generateBtn.addEventListener("click", () => runForge("ai"));
+      fallbackBtn.addEventListener("click", () => runForge("local"));
+    })();
+  </script>
+</body>
+</html>

@@ -84,3 +84,30 @@ Para evitar tiempos muertos, alucinaciones en el código HTML/CSS y desperdicio 
 │ 4. Compilador Determinista (Node.js) │  Inyecta JSON en plantillas maestras,
 │    pdfkit · xlsx · archiver          │  compila binarios y empaqueta el .zip.
 └──────────────────────────────────────┘
+```
+
+---
+
+## Integración con Deska (Community Panel + MCP)
+
+### 1. Instalar el Community Panel (`deska-panel/`)
+
+El repositorio incluye la carpeta [`deska-panel/`](./deska-panel) con el manifiesto [`panel.json`](./deska-panel/panel.json) y el punto de entrada [`index.html`](./deska-panel/index.html) conectado a `https://nodezero-production.up.railway.app/` (el servidor envía `Content-Security-Policy: frame-ancestors *` para embeberse de forma segura).
+
+1. Clona o descarga este repositorio en tu computadora.
+2. Abre la aplicación de escritorio **Deska**.
+3. Ve a **Marketplace** → **Yours** → **My panels** → **Create a panel**.
+4. Selecciona **Load a folder** y elige la carpeta `deska-panel/` en la raíz del proyecto.
+5. Agrega el panel **nodeZero** a cualquier lienzo de tu espacio de trabajo.
+
+### 2. Conectar el servidor MCP para agentes (`POST /mcp`)
+
+nodeZero expone la herramienta `forjar_negocio` mediante JSON-RPC 2.0 en:
+
+```text
+https://nodezero-production.up.railway.app/mcp
+```
+
+1. En **Deska**, abre **Ajustes** → **Agentes** → **MCP** (o agrega un servidor MCP en tu cliente compatible).
+2. Registra la URL `https://nodezero-production.up.railway.app/mcp` con transporte HTTP/JSON-RPC.
+3. Verifica que la herramienta `forjar_negocio` quede disponible para que otros agentes puedan generar y descargar paquetes comerciales directamente desde el lienzo.

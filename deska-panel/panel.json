@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "nodezero-business-factory",
+  "name": "nodeZero",
+  "version": "1.0.0",
+  "description": "Convierte notas informales en landing web con cotizador WhatsApp, propuesta PDF, Excel financiero y guiones de venta.",
+  "author": "nodeZero",
+  "icon": "icon.svg",
+  "category": "productivity",
+  "permissions": [],
+  "network": [
+    "nodezero-production.up.railway.app"
+  ],
+  "sdk": 1,
+  "contributes": {
+    "panel": {
+      "entry": "index.html",
+      "scope": "workspace",
+      "size": {
+        "width": 960,
+        "height": 680
+      }
+    }
+  }
+}
