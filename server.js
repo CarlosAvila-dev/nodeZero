@@ -11,7 +11,7 @@ const { GoogleGenAI, Type } = require('@google/genai');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const MODEL_NAME = 'gemini-2.5-flash';
+const MODEL_NAME = 'gemini-3.5-flash-lite';
 
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -70,7 +70,7 @@ const BANNED_CLICHES = [
 ];
 
 // ============================================================================
-// STRICT JSON SCHEMAS FOR @google/genai (gemini-2.5-flash)
+// STRICT JSON SCHEMAS FOR @google/genai (gemini-3.5-flash-lite)
 // ============================================================================
 
 const SCHEMA_EXTRACTOR = {
@@ -451,12 +451,12 @@ async function callGeminiJSON(ai, { systemInstruction, prompt, schema, temperatu
   });
   const text = response && typeof response.text === 'string' ? response.text.trim() : '';
   if (!text) {
-    throw new Error('Respuesta JSON vacía recibida desde gemini-2.5-flash.');
+    throw new Error('Respuesta JSON vacía recibida desde gemini-3.5-flash-lite.');
   }
   try {
     return JSON.parse(text);
   } catch (err) {
-    throw new Error(`JSON inválido devuelto por gemini-2.5-flash: ${err.message}`);
+    throw new Error(`JSON inválido devuelto por gemini-3.5-flash-lite: ${err.message}`);
   }
 }
 
@@ -2084,7 +2084,7 @@ const MCP_TOOL_DEF = {
       mode: {
         type: 'string',
         enum: ['gemini', 'local'],
-        description: 'Motor de ejecución: gemini (gemini-2.5-flash) o local (parser determinista sin API key).'
+        description: 'Motor de ejecución: gemini (gemini-3.5-flash-lite) o local (parser determinista sin API key).'
       },
       clientLogoBase64: {
         type: 'string',
